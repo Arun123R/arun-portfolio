@@ -4,6 +4,7 @@ import Projects from "./Projects"
 import Experience from "./Experience"
 import Contact from "./Contact"
 import Footer from "../components/Footer"
+import { TypeAnimation } from "react-type-animation"
 function Home() {
   return (
     <>
@@ -26,8 +27,29 @@ function Home() {
             and I am a
           </h2>
 
-          <h2 className="text-5xl md:text-7xl font-semibold text-purple-300 mt-4">
-            Web Developer
+          <h2 className="text-5xl md:text-6xl font-semibold text-purple-300 mt-4 min-h-20">
+            <TypeAnimation
+              sequence={[
+                "Web Developer",
+                2000,
+                "",
+                500,
+
+                "Software Developer",
+                2000,
+                "",
+                500,
+
+                "React Developer",
+                2000,
+                "",
+                500,
+              ]}
+              wrapper="span"
+              speed={40}
+              repeat={Infinity}
+              cursor={true}
+            />
           </h2>
 
           {/* Buttons */}

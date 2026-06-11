@@ -11,7 +11,7 @@ import { Routes, Route } from "react-router-dom"
 
 function App() {
   return (
-    <div className="bg-[#050028] min-h-screen">
+    <div className="bg-[#050028] min-h-screen overflow-x-hidden">
 
       <Navbar />
 
