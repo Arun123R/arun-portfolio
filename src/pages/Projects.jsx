@@ -1,6 +1,19 @@
+// This is for using AppStorys web SDK
+import { useEffect } from 'react';
+import { AppStorys, Story} from '@appstorys/react-web';
+
 function Projects() {
+  
+  // This is for Screen Capture using AppStorys web SDK
+  useEffect(() => {
+    AppStorys.trackScreen('Arun Projects Page');
+  }, []); // re-run whenever your route changes
   return (
     <section className="min-h-screen bg-[#050028] text-white px-6 py-24">
+
+      <div data-as-id="nav_Projects_story">
+        <Story />
+      </div>
 
       <div className="max-w-7xl mx-auto">
 

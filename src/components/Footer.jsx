@@ -70,7 +70,7 @@ function Footer() {
           </a>
 
           <a
-            href="https://linkedin.com"
+            href="https://linkedin.com/in/arun-kumar-14nov"
             target="_blank"
             className="hover:text-purple-300 transition duration-300"
           >

@@ -1,6 +1,19 @@
+// This is for using AppStorys web SDK
+import { useEffect } from 'react';
+import { AppStorys, Story, Widget} from '@appstorys/react-web';
+
 function Contact() {
+    
+  // This is for Screen Capture using AppStorys web SDK
+  useEffect(() => {
+    AppStorys.trackScreen('Arun Contact Page');
+  }, []); // re-run whenever your route changes
   return (
     <section className="min-h-screen bg-[#050028] text-white px-6 py-24">
+
+      <div data-as-id="nav_contact_story">
+        <Story />
+      </div>
 
       <div className="max-w-4xl mx-auto">
 
@@ -50,8 +63,8 @@ function Contact() {
               </span>
 
               <span className="ml-3 text-gray-300">
-                Village Rasoolpur Bilhari, Budaun,
-                Uttar Pradesh, 243601
+                Greater Noida, Sector 1
+                Uttar Pradesh, 201318
               </span>
             </div>
 
@@ -62,11 +75,11 @@ function Contact() {
               </span>
 
               <a
-                href="https://linkedin.com/in/arun-kumar-profile"
+                href="https://linkedin.com/in/arun-kumar-14nov"
                 target="_blank"
                 className="ml-3 text-blue-400 hover:text-purple-300 transition duration-300"
               >
-                linkedin.com/in/arun-kumar-profile
+                linkedin.com/in/arun-kumar-14nov
               </a>
             </div>
 
@@ -92,11 +105,11 @@ function Contact() {
               </span>
 
               <a
-                href="https://arun123r.github.io/Personal-Portfolio/"
+                href="https://arun-portfolio-blush.vercel.app/"
                 target="_blank"
                 className="ml-3 text-blue-400 hover:text-purple-300 transition duration-300 break-all"
               >
-                arun123r.github.io/Personal-Portfolio/
+                arun-portfolio-blush.vercel.app/
               </a>
             </div>
 
@@ -106,6 +119,16 @@ function Contact() {
 
       </div>
 
+      {/* Widget Inside Contact Section */}
+      <div>
+        {Widget ? (
+          <Widget
+            position="widget_in_contact"
+            leftPadding={60}
+            rightPadding={60}
+          />
+        ) : null}
+      </div>
     </section>
   )
 }

@@ -5,10 +5,23 @@ import Experience from "./Experience"
 import Contact from "./Contact"
 import Footer from "../components/Footer"
 import { TypeAnimation } from "react-type-animation"
+
+// This is for using AppStorys web SDK
+import { useEffect } from 'react';
+import { AppStorys, Story, Widget} from '@appstorys/react-web';
+
 function Home() {
+
+  // This is for Screen Capture using AppStorys web SDK
+  useEffect(() => {
+    AppStorys.trackScreen('Arun Home Page');
+  }, []); // re-run whenever your route changes
   return (
     <>
     <section className="min-h-screen bg-[#050028] text-white pt-32 px-6">
+      <div data-as-id="nav_Home_story">
+        <Story />
+      </div>
 
       <div className="max-w-7xl mx-auto flex flex-col-reverse md:flex-row items-center justify-between gap-16">
 
@@ -57,7 +70,8 @@ function Home() {
 
             {/* Resume Button */}
             <a
-              href="/ArunKumar Dev Resume-v0.6.pdf"
+              data-as-id="Download_Resume_Button"
+              href="/Arun_Kumar_Resume_A3.pdf"
               target="_blank"
               className="px-8 py-4 border border-purple-300 rounded-xl text-xl hover:bg-purple-300 hover:text-purple-900 hover:shadow-[0_0_25px_rgba(216,180,254,0.9)] hover:scale-105  transition duration-300"
             >
@@ -66,6 +80,7 @@ function Home() {
 
             {/* GitHub Button */}
             <a
+              data-as-id="Visit_GitHub_Button"
               href="https://github.com/Arun123R"
               target="_blank"
               className="px-8 py-4 border border-purple-300 rounded-xl text-xl hover:bg-purple-300 hover:text-purple-900 hover:shadow-[0_0_25px_rgba(216,180,254,0.9)] hover:scale-105  transition duration-300"
@@ -92,25 +107,90 @@ function Home() {
 
     </section>
 
+    {/* Widget after Home Section */}
+    <div>
+      {Widget ? (
+        <Widget
+          position="widget_after_home"
+          leftPadding={60}
+          rightPadding={60}
+        />
+      ) : null}
+    </div>
+
     <section id="about">
         <About />
     </section>
+
+    {/* Widget after About Section */}
+    <div>
+      {Widget ? (
+        <Widget
+          position="widget_after_about"
+          leftPadding={60}
+          rightPadding={60}
+        />
+      ) : null}
+    </div>
 
     <section id="education">
         <Education />
     </section>
 
+    {/* Widget after Education Section */}
+    <div>
+      {Widget ? (
+        <Widget
+          position="widget_after_education"
+          leftPadding={60}
+          rightPadding={60}
+        />
+      ) : null}
+    </div>
+
     <section id="projects">
         <Projects />
     </section>
 
+    {/* Widget after Projects Section */}
+    <div>
+      {Widget ? (
+        <Widget
+          position="widget_after_projects"
+          leftPadding={60}
+          rightPadding={60}
+        />
+      ) : null}
+    </div>
     <section id="experience">
         <Experience />
     </section>
 
+    {/* Widget after Experience Section */}
+    <div>
+      {Widget ? (
+        <Widget
+          position="widget_after_experience"
+          leftPadding={60}
+          rightPadding={60}
+        />
+      ) : null}
+    </div>
+
     <section id="contact">
         <Contact />
     </section>
+
+    {/* Widget after Contact Section */}
+    <div>
+      {Widget ? (
+        <Widget
+          position="widget_after_contact"
+          leftPadding={60}
+          rightPadding={60}
+        />
+      ) : null}
+    </div>
 
     <section id="footer">
         <Footer />
